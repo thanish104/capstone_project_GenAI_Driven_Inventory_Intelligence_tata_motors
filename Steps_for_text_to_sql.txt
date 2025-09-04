@@ -1,0 +1,47 @@
+Overview of the Flow
+The Prompt2SQL system enables users to convert a natural language question into an SQL query, execute it on a database, and retrieve the results with reasoning. The flow involves an LLM-powered SQL agent, a toolkit with tools to interact with the database, and a system prompt giving instructions on how to go about the process.
+
+
+1. The process starts when a question/prompt is sent to the SQL Agent.
+
+now the SQL agent invokes the Agent Executor, where it involves the LLM, toolkit and the instruction prompt/system prompt.
+
+Agents in GenAI frameworks like LangChain or others are designed to perform complex, multi-step process and actions by combining LLMs, tools, and external systems.
+
+The Toolkit interacts with the database to fetch schema information and execute the SQL query.
+The toolkit consists of tools to perform specific actions
+Tools like :
+
+ListSQLDatabaseTool : query the database schema
+InfoSQLDatabaseTool : information of the tables/columns and getting sample rows for those tables.
+QuerySQLCheckerTool : this tool to double check if your query is correct before executing it.
+QuerySQLDatabaseTool : execute SQL queries
+Reasoning tool : to understand the logic and generate steps to on how it came up with the query
+
+
+system prompt
+where instructions are laid down to help the Agent in the process
+Specifies how the agent should interact with the database.
+Enforces rules like avoiding DML statements and checking the schema before generating queries.
+Encourages the agent to return a structured response.
+
+Response formation
+when the agent returns a response, it needs to restructure the response as per the format instructed
+The executor formats the response with the query, reasoning, and results.
+
+The user receives the Final Response.
+
+Reiterate the flow:
+User Prompt:
+"What was the total revenue generated in Q3 of 2023?"
+Agent's Workflow:
+Parses the question and determines it needs to generate a SQL query.
+Uses tools to inspect the database schema and fetch table details.
+Generates an SQL query dynamically using reasoning and context.
+Executes the query using a database tool.
+Summarizes the results and responds with:
+Question: Restated user question.
+Query: Generated SQL query.
+Reasoning: Steps explaining how the query was created.
+Response: Query results.
+Final Answer: Natural language summary of the query output.
