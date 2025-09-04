@@ -1,0 +1,2 @@
+# capstone_project_GenAI_Driven_Inventory_Intelligence_tata_motors
+Academic project on Prompt to SQL using GenAI
